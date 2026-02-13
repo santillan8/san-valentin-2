@@ -1,0 +1,104 @@
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #050505;
+    color: #fff;
+    font-family: 'Impact', sans-serif;
+    overflow: hidden;
+}
+
+.main-card {
+    background: #121212;
+    border: 3px solid #ff0000;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px #ff0000;
+    max-width: 90%;
+    position: relative;
+}
+
+#title {
+    font-size: 1.8rem;
+    color: #ff3333;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.momo-box img {
+    width: 100%;
+    max-width: 300px;
+    border: 2px solid #555;
+    filter: grayscale(0.5) contrast(1.2);
+    margin: 20px 0;
+    border-radius: 10px;
+}
+
+.text-cringe {
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #cccccc;
+    margin: 20px 0;
+}
+
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    min-height: 100px;
+}
+
+button {
+    padding: 15px 25px;
+    border-radius: 50px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+#si-btn {
+    background-color: #ff0000;
+    color: white;
+    box-shadow: 0 0 15px #ff0000;
+}
+
+#no-btn {
+    background-color: #444;
+    color: #bbb;
+}
+
+/* Clases de utilidad */
+.hidden {
+    display: none;
+}
+
+/* Pantalla final */
+.final-img {
+    width: 300px;
+    border-radius: 50%;
+    border: 5px solid #ff0000;
+    animation: glow 1.5s infinite alternate;
+}
+
+.final-title {
+    font-size: 3rem;
+    color: #fff;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+.final-text {
+    font-size: 1.5rem;
+    margin-top: 20px;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #ff0000; }
+    to { box-shadow: 0 0 40px #ff0000; }
+}

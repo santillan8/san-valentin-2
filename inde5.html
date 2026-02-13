@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Protocolo de Amor Alfa 🐺</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="main-card">
+        <div id="visual-content">
+            <h1 id="title">¿Aceptarías ser la reina de este lobo solitario? 🌹</h1>
+            
+            <div class="momo-box">
+                <img src="img/lobo.jpg" id="momo-img" alt="Meme Lobo">
+            </div>
+
+            <p id="dialogo" class="text-cringe">"El amor es para los débiles... pero por ti, me vuelvo el más vulnerable."</p>
+
+            <div class="buttons-container">
+                <button id="si-btn">SÍ, MI ALPHA ⚡</button>
+                <button id="no-btn">No, prefiero a un beta ❌</button>
+            </div>
+        </div>
+
+        <div id="final-screen" class="hidden">
+            <h1 class="final-title">¡AUUUUUUUUUUUUUUU! 🐺❤️</h1>
+            <img src="img/xd.jpg" class="final-img">
+            <p class="final-text">Has domado a la bestia. Promete que esa mirada va a ser mia y de nadie mas.</p>
+            <div class="aura-effect"></div>
+        </div>
+    </div>
+
+    <script>
+        const siBtn = document.getElementById('si-btn');
+        const noBtn = document.getElementById('no-btn');
+        const dialogo = document.getElementById('dialogo');
+        const momoImg = document.getElementById('momo-img');
+        const visualContent = document.getElementById('visual-content');
+        const finalScreen = document.getElementById('final-screen');
+
+        let scaleSi = 1;
+        let scaleNo = 1;
+
+        const frasesMigajeras = [
+            "¿Me vas a dejar en modo tieso?",
+            "Un lobo no ruega, pero por ti... miau.",
+            "Mi corazón está en modo guerra y tú eres mi única tregua.",
+            "¿Acaso no ves mi aura de 1000000 de puntos?",
+            "El silencio es el grito más fuerte de un alfa herido.",
+            "Esa decisión no es muy 'aesthetic' de tu parte..."
+        ];
+
+        noBtn.addEventListener('click', () => {
+            scaleSi += 0.6;
+            scaleNo -= 0.15;
+            
+            siBtn.style.transform = `scale(${scaleSi})`;
+            noBtn.style.transform = `scale(${scaleNo})`;
+
+            dialogo.innerText = frasesMigajeras[Math.floor(Math.random() * frasesMigajeras.length)];
+            
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 100);
+            noBtn.style.position = "absolute";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+
+            if (scaleNo <= 0.3) {
+                noBtn.style.display = 'none';
+            }
+        });
+
+        siBtn.addEventListener('click', () => {
+            visualContent.classList.add('hidden');
+            finalScreen.classList.remove('hidden');
+            document.body.style.background = "radial-gradient(circle, #ff0000, #000000)";
+        });
+    </script>
+</body>
+</html>
